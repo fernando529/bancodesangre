@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario - Banco de Sangre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/registro_validation.js" defer></script>
+    <style>
+        /* Estilo para la imagen de fondo difuminada */
+        .bg-image-blur {
+            background-image: url('img3.jpg'); /* Ruta de tu imagen img3.jpg */
+            background-size: cover;
+            background-position: center;
+            filter: blur(8px); /* Ajusta el valor del blur a tu gusto */
+            -webkit-filter: blur(8px); /* Compatibilidad con Webkit */
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0; /* Asegura que esté detrás del contenido */
+        }
+        /* Para que el contenido del formulario sea visible sobre el fondo difuminado */
+        .form-container-overlay {
+            position: relative;
+            z-index: 1; /* El formulario debe estar encima del fondo difuminado */
+            background-color: rgba(255, 255, 255, 0.85); /* Fondo blanco semi-transparente para el formulario */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen py-12 relative">
+    
+    <div class="bg-image-blur"></div> <div class="w-full max-w-2xl p-8 space-y-6 bg-white rounded-xl shadow-lg form-container-overlay">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-gray-800">Crea tu Cuenta</h2>
+            <p class="text-gray-500">Regístrate y agenda tu primera donación.</p>
+        </div>
+
+        <div id="error-message" class="hidden p-4 bg-red-100 text-red-700 rounded-lg">
+            <strong>Error:</strong> <span id="error-text"></span>
+        </div>
+
+        <form id="registro-form" class="space-y-4" action="guardar_paciente.php" method="POST">
+            
+            <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">1. Datos de Acceso</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="correo" class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+                    <input id="correo" name="correo" type="email" required class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+                    <input id="password" name="password" type="password" required class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                </div>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 border-b pb-2 pt-4">2. Datos Personales</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                 <div>
+                    <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre Completo</label>
+                    <input id="nombre" name="nombre" type="text" required class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                </div>
+                <div>
+                    <label for="curp" class="block text-sm font-medium text-gray-700">CURP (18 caracteres)</label>
+                    <input id="curp" name="curp" type="text" required maxlength="18" class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                </div>
+                <div>
+                    <label for="fecha_nacimiento" class="block text-sm font-medium text-gray-700">Fecha de Nacimiento</label>
+                    <input id="fecha_nacimiento" name="fecha_nacimiento" type="date" required class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                </div>
+                <div>
+                    <label for="sexo" class="block text-sm font-medium text-gray-700">Sexo</label>
+                    <select id="sexo" name="sexo" required class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                        <option value="">Selecciona...</option>
+                        <option value="M">Masculino</option>
+                        <option value="F">Femenino</option>
+                    </select>
+                </div>
+                 <div>
+                    <label for="tipo_sangre" class="block text-sm font-medium text-gray-700">Tipo de Sangre</label>
+                    <select id="tipo_sangre" name="tipo_sangre" class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                        <option value="">No la conozco</option>
+                        <option value="O+">O Positivo (O+)</option>
+                        <option value="O-">O Negativo (O-)</option>
+                        <option value="A+">A Positivo (A+)</option>
+                        <option value="A-">A Negativo (A-)</option>
+                        <option value="B+">B Positivo (B+)</option>
+                        <option value="B-">B Negativo (B-)</option>
+                        <option value="AB+">AB Positivo (AB+)</option>
+                        <option value="AB-">AB Negativo (AB-)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="telefono" class="block text-sm font-medium text-gray-700">Teléfono</label>
+                    <input id="telefono" name="telefono" type="tel" required class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                </div>
+                <div>
+                    <label for="ciudad" class="block text-sm font-medium text-gray-700">Ciudad de Residencia</label>
+                    <select id="ciudad" name="ciudad" required class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                        <option value="">Selecciona tu ciudad</option>
+                        <option value="Tuxtla">Tuxtla</option>
+                        <option value="San Cristobal">San Cristobal</option>
+                        <option value="Comitan">Comitan</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="direccion" class="block text-sm font-medium text-gray-700">Dirección (Calle y Número)</label>
+                    <input id="direccion" name="direccion" type="text" class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                </div>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 border-b pb-2 pt-4">3. Historial Médico para Donación</h3>
+            <div class="space-y-4">
+                <div>
+                    <label for="tatuajes" class="block text-sm font-medium text-gray-700">¿Tatuajes / Perforaciones?</label>
+                    <select id="tatuajes" name="tatuajes" required class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+                        <option value="">Selecciona...</option>
+                        <option value="Si">Sí (en los últimos 12 meses)</option>
+                        <option value="Si_antiguo">Sí (hace más de 12 meses)</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="enfermedades" class="block text-sm font-medium text-gray-700">¿Enfermedades graves (crónicas, infecciosas, etc.)?</label>
+                    <textarea id="enfermedades" name="enfermedades" rows="2" class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500" placeholder="Si no tienes, escribe 'Ninguna'." required></textarea>
+                </div>
+                <div>
+                    <label for="alergias" class="block text-sm font-medium text-gray-700">¿Alergias (medicamentos, alimentos, etc.)?</label>
+                    <textarea id="alergias" name="alergias" rows="2" class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500" placeholder="Si no tienes, escribe 'Ninguna'." required></textarea>
+                </div>
+                <div>
+                    <label for="medicamentos" class="block text-sm font-medium text-gray-700">¿Tomas algún medicamento actualmente?</label>
+                    <textarea id="medicamentos" name="medicamentos" rows="2" class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500" placeholder="Si no tomas, escribe 'Ninguno'." required></textarea>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 border-b pb-2 pt-4">4. Agendar Primera Cita de Donación</h3>
+            <div>
+                <label for="fecha_cita_propuesta" class="block text-sm font-medium text-gray-700">¿Qué día te gustaría donar?</label>
+                <input id="fecha_cita_propuesta" name="fecha_cita_propuesta" type="date" required class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500">
+            </div>
+
+            <div class="pt-4">
+                <button type="submit"
+                        class="w-full px-4 py-3 font-semibold text-white bg-red-600 rounded-lg shadow-sm hover:bg-red-700 transition duration-300">
+                    Registrarme y Enviar Solicitud
+                </button>
+            </div>
+        </form>
+         <p class="text-sm text-center text-gray-600">
+            ¿Ya tienes una cuenta? 
+            <a href="login_paciente.html" class="font-medium text-red-600 hover:text-red-500">
+                Inicia sesión
+            </a>
+        </p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Paciente - Banco de Sangre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /*
+          AQUÍ ESTÁ EL CAMBIO PRINCIPAL:
+          Establecemos img3.jpg como fondo de pantalla completo.
+        */
+        body {
+            /* Asegúrate de que la ruta 'img3.jpg' sea correcta */
+            background-image: url('img3.jpg'); 
+            background-size: cover;       /* Cubre toda la pantalla */
+            background-position: center;  /* Centra la imagen */
+            background-attachment: fixed; /* La imagen no se mueve al hacer scroll */
+            min-height: 100vh;
+        }
+
+        /* Capa de tinte oscuro semi-transparente
+          Esto va SOBRE la imagen de fondo pero DEBAJO del formulario.
+          Ayuda a que el formulario resalte y sea más legible.
+        */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.3); /* Tinte negro al 30% */
+            z-index: 1;
+        }
+
+        /* Contenedor principal del login
+          Debe tener un z-index más alto para flotar sobre el overlay.
+        */
+        .login-container {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <div class="overlay"></div>
+
+    <div class="w-full max-w-4xl flex bg-white rounded-xl shadow-2xl overflow-hidden m-4 login-container">
+        
+        <div class="hidden md:flex w-1/2 bg-red-600 p-12 flex-col justify-center items-center">
+            <img src="donasan.jpg" alt="Donación de Sangre" class="w-64 h-64 object-cover rounded-full shadow-lg border-4 border-white">
+            <h2 class="text-3xl font-bold text-white mt-8 text-center">Donar sangre es donar vida.</h2>
+            <blockquote class="mt-4 text-center text-red-100">
+                <p>"La sangre que donas es un salvavidas en su máxima expresión. Unos minutos de tu tiempo pueden significar toda una vida para alguien más."</p>
+            </blockquote>
+        </div>
+
+        <div class="w-full md:w-1/2 p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-gray-800 text-center">Portal del Paciente</h2>
+            <p class="text-gray-500 text-center mb-8">Ingresa a tu cuenta</p>
+
+            <form class="space-y-6" action="validar_paciente.php" method="POST">
+                
+                <div>
+                    <label for="correo" class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+                    <input id="correo" name="correo" type="email" required
+                           class="w-full px-4 py-3 mt-1 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+                    <input id="password" name="password" type="password" required
+                           class="w-full px-4 py-3 mt-1 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+
+                <div>
+                    <button type="submit"
+                            class="w-full px-4 py-3 font-semibold text-white bg-red-600 rounded-lg shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-300">
+                        Iniciar Sesión
+                    </button>
+                </div>
+            </form>
+
+            <p class="text-sm text-center text-gray-600 mt-8">
+                ¿No tienes una cuenta? 
+                <a href="registro_paciente.html" class="font-medium text-red-600 hover:text-red-500">
+                    Regístrate aquí
+                </a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
